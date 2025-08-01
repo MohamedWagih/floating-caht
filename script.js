@@ -45,15 +45,28 @@ const Utils = {
     `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
 
   /**
-   * Format timestamp for display
+   * Format timestamp for display with relative time
    */
   formatTime: (timestamp) => {
-    const date = new Date(timestamp);
-    return date.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    });
+    const now = Date.now();
+    const diff = now - timestamp;
+
+    if (diff < 60000) {
+      // Less than 1 minute
+      return "Just now";
+    } else if (diff < 3600000) {
+      // Less than 1 hour
+      const minutes = Math.floor(diff / 60000);
+      return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+    } else if (diff < 86400000) {
+      // Less than 1 day
+      const hours = Math.floor(diff / 3600000);
+      return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    } else {
+      // More than 1 day - show date
+      const date = new Date(timestamp);
+      return date.toLocaleDateString();
+    }
   },
 
   /**
@@ -146,6 +159,7 @@ const MessageManager = {
     this.messagesContainer = document.getElementById("chatMessages");
     this.loadMessages();
     this.renderMessages();
+    this.startTimestampUpdates();
   },
 
   loadMessages() {
@@ -238,6 +252,46 @@ const MessageManager = {
     this.messages = this.getDefaultMessages();
     this.saveMessages();
     this.renderMessages();
+  },
+
+  /**
+   * Update all visible timestamps to show current relative time
+   */
+  updateTimestamps() {
+    if (!this.messagesContainer) return;
+
+    const messageElements = this.messagesContainer.querySelectorAll(".message");
+    messageElements.forEach((element) => {
+      const messageId = element.getAttribute("data-message-id");
+      const message = this.messages.find((msg) => msg.id === messageId);
+
+      if (message) {
+        const timestampElement = element.querySelector(".message-timestamp");
+        if (timestampElement) {
+          timestampElement.textContent = Utils.formatTime(message.timestamp);
+        }
+      }
+    });
+  },
+
+  /**
+   * Start periodic timestamp updates
+   */
+  startTimestampUpdates() {
+    // Update timestamps every minute
+    this.timestampInterval = setInterval(() => {
+      this.updateTimestamps();
+    }, 60000); // 60 seconds
+  },
+
+  /**
+   * Stop periodic timestamp updates
+   */
+  stopTimestampUpdates() {
+    if (this.timestampInterval) {
+      clearInterval(this.timestampInterval);
+      this.timestampInterval = null;
+    }
   },
 };
 
@@ -506,6 +560,9 @@ const ChatApp = {
       // Add global error handler
       this.setupErrorHandling();
 
+      // Setup lifecycle handlers
+      this.setupLifecycleHandlers();
+
       console.log("Pidima Chat Assistant initialized successfully");
     } catch (error) {
       console.error("Failed to initialize chat application:", error);
@@ -519,6 +576,36 @@ const ChatApp = {
 
     window.addEventListener("unhandledrejection", (event) => {
       console.error("Unhandled promise rejection:", event.reason);
+    });
+  },
+
+  /**
+   * Clean up resources and intervals
+   */
+  cleanup() {
+    MessageManager.stopTimestampUpdates();
+    console.log("Chat application cleaned up successfully");
+  },
+
+  /**
+   * Setup application lifecycle handlers
+   */
+  setupLifecycleHandlers() {
+    // Clean up resources when page is unloaded
+    window.addEventListener("beforeunload", () => {
+      this.cleanup();
+    });
+
+    // Handle page visibility changes (optional: pause updates when hidden)
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        // Page is hidden, could pause some operations
+        console.log("Page hidden - chat running in background");
+      } else {
+        // Page is visible again, refresh timestamps
+        MessageManager.updateTimestamps();
+        console.log("Page visible - chat active");
+      }
     });
   },
 };
