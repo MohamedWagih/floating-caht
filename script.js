@@ -500,12 +500,15 @@ const ChatWidget = {
   setupEventListeners() {
     this.toggleButton.addEventListener("click", () => this.toggle());
 
-    // Close on outside click
-    document.addEventListener("click", (e) => {
+    // Close on outside click (desktop) or outside touch (mobile)
+    const handleOutsideInteraction = (e) => {
       if (this.isOpen && !this.widget.contains(e.target)) {
         this.close();
       }
-    });
+    };
+    
+    document.addEventListener("click", handleOutsideInteraction);
+    document.addEventListener("touchstart", handleOutsideInteraction, { passive: true });
 
     // Escape key to close
     document.addEventListener("keydown", (e) => {
@@ -513,6 +516,48 @@ const ChatWidget = {
         this.close();
       }
     });
+
+    // Handle mobile swipe to close (optional enhancement)
+    this.setupMobileGestures();
+  },
+
+  /**
+   * Setup mobile gesture handling
+   */
+  setupMobileGestures() {
+    const chatWindow = document.getElementById('chatWindow');
+    if (!chatWindow) return;
+
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    chatWindow.addEventListener('touchstart', (e) => {
+      startY = e.touches[0].clientY;
+      isDragging = true;
+    }, { passive: true });
+
+    chatWindow.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      currentY = e.touches[0].clientY;
+      
+      // Prevent overscroll when at top of messages
+      const messagesContainer = document.getElementById('chatMessages');
+      if (messagesContainer && messagesContainer.scrollTop === 0 && currentY > startY) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    chatWindow.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      
+      // If swiped down significantly, close chat (optional)
+      const deltaY = currentY - startY;
+      if (deltaY > 100 && this.isOpen) {
+        // Optional: this.close(); - uncomment to enable swipe-to-close
+      }
+    }, { passive: true });
   },
 
   toggle() {
@@ -632,6 +677,54 @@ const ChatApp = {
         MessageManager.updateTimestamps();
         console.log("Page visible - chat active");
       }
+    });
+
+    // Handle mobile-specific optimizations
+    this.setupMobileOptimizations();
+  },
+
+  /**
+   * Setup mobile-specific optimizations
+   */
+  setupMobileOptimizations() {
+    // Detect mobile device
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    if (isMobile || isTouch) {
+      document.body.classList.add('mobile-device');
+      
+      // Prevent zoom on input focus for iOS
+      const viewportMeta = document.querySelector('meta[name="viewport"]');
+      if (viewportMeta) {
+        viewportMeta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+      }
+      
+      // Handle orientation changes
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          // Refresh chat window positioning after orientation change
+          if (ChatWidget.isOpen) {
+            MessageManager.scrollToBottom();
+          }
+        }, 100);
+      });
+
+      // Add touch-friendly class for enhanced touch targets
+      document.documentElement.classList.add('touch-device');
+      
+      console.log('Mobile optimizations enabled');
+    }
+
+    // Handle window resize for responsive adjustments
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (ChatWidget.isOpen) {
+          MessageManager.scrollToBottom();
+        }
+      }, 250);
     });
   },
 };

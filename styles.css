@@ -541,11 +541,38 @@ body {
 /* ===================================
    RESPONSIVE DESIGN
    =================================== */
-@media (max-width: 768px) {
-  .main-content {
-    padding: var(--spacing-lg) var(--spacing-md);
+
+/* Large screens (Desktop) - 1200px and up */
+@media (min-width: 1200px) {
+  .chat-window {
+    width: 420px;
+    height: 550px;
   }
   
+  .chat-messages {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Medium screens (Tablets) - 768px to 1199px */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .main-content {
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+  
+  .chat-window {
+    width: 360px;
+    height: 480px;
+  }
+  
+  .chat-toggle {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* Small tablets - 768px to 991px */
+@media (max-width: 991px) and (min-width: 768px) {
   .header h1 {
     font-size: var(--font-size-xl);
   }
@@ -555,35 +582,332 @@ body {
   }
   
   .chat-widget {
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+  }
+}
+
+/* Mobile landscape and small tablets - 481px to 767px */
+@media (max-width: 767px) and (min-width: 481px) {
+  .main-content {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .header h1 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .content {
+    padding: var(--spacing-md);
+  }
+  
+  .chat-widget {
     bottom: var(--spacing-md);
     right: var(--spacing-md);
   }
   
   .chat-window {
-    width: calc(100vw - 2rem);
-    max-width: 380px;
-    height: 450px;
+    width: calc(100vw - 2.5rem);
+    max-width: 360px;
+    height: 420px;
+    bottom: 75px;
   }
   
   .chat-toggle {
     width: 56px;
     height: 56px;
   }
-}
-
-@media (max-width: 480px) {
-  .chat-window {
-    width: calc(100vw - 1rem);
-    height: 400px;
-    bottom: 70px;
+  
+  .chat-input {
+    font-size: var(--font-size-base);
   }
   
+  .send-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Mobile devices - 320px to 480px */
+@media (max-width: 480px) {
+  :root {
+    --spacing-xs: 0.125rem;
+    --spacing-sm: 0.375rem;
+    --spacing-md: 0.75rem;
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.25rem;
+  }
+  
+  .main-content {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .header h1 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .header p {
+    font-size: var(--font-size-base);
+  }
+  
+  .content {
+    padding: var(--spacing-md);
+  }
+  
+  .content h2 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .content p {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  /* Chat widget mobile optimizations */
+  .chat-widget {
+    bottom: var(--spacing-sm);
+    right: var(--spacing-sm);
+  }
+  
+  .chat-window {
+    width: calc(100vw - 1rem);
+    height: calc(100vh - 120px);
+    max-height: 500px;
+    min-height: 350px;
+    bottom: 65px;
+    border-radius: var(--radius-lg);
+  }
+  
+  .chat-toggle {
+    width: 52px;
+    height: 52px;
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Enhanced mobile chat header */
+  .chat-header {
+    padding: var(--spacing-md) var(--spacing-md);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  
+  .chat-header h3 {
+    font-size: var(--font-size-base);
+  }
+  
+  .chat-status {
+    font-size: var(--font-size-xs);
+  }
+  
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Mobile-optimized messages */
   .chat-messages {
     padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+  
+  .message-content {
+    max-width: 85%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+  
+  .message-timestamp {
+    font-size: var(--font-size-xs);
+    margin-top: var(--spacing-xs);
+  }
+  
+  /* Improved mobile input area */
+  .chat-input-area {
+    padding: var(--spacing-sm);
+  }
+  
+  .input-wrapper {
+    gap: var(--spacing-sm);
+  }
+  
+  .chat-input {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-base);
+    border-radius: var(--radius-md);
+    min-height: 44px;
+    /* Improve touch interaction */
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .send-button {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    /* Better touch target */
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .character-count {
+    font-size: var(--font-size-xs);
+  }
+  
+  /* Mobile typing indicator */
+  .typing-indicator {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-xs);
+  }
+  
+  .typing-dots span {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Extra small devices - 320px and below */
+@media (max-width: 320px) {
+  .chat-window {
+    width: calc(100vw - 0.5rem);
+    height: calc(100vh - 100px);
+    bottom: 60px;
+    right: 0.25rem;
+  }
+  
+  .chat-toggle {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .chat-widget {
+    right: 0.25rem;
+    bottom: 0.25rem;
   }
   
   .message-content {
     max-width: 90%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .chat-window {
+    height: calc(100vh - 80px);
+    max-height: 400px;
+  }
+  
+  .main-content {
+    padding: var(--spacing-sm);
+  }
+  
+  .header {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .header h1 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .content {
+    padding: var(--spacing-sm);
+  }
+}
+
+/* ===================================
+   MOBILE-SPECIFIC ENHANCEMENTS
+   =================================== */
+
+/* Touch device optimizations */
+.touch-device .chat-toggle,
+.touch-device .theme-toggle,
+.touch-device .send-button {
+  /* Larger touch targets */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.touch-device .message-content {
+  /* Prevent text selection issues on mobile */
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  
+  /* Better text rendering on mobile */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mobile-device .chat-input {
+  /* Improve mobile input experience */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: text;
+}
+
+.mobile-device .chat-window {
+  /* Optimize for mobile performance */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .chat-input {
+    /* Fix iOS input styling */
+    -webkit-appearance: none;
+    border-radius: var(--radius-md);
+  }
+  
+  .chat-window {
+    /* Prevent iOS bounce scroll interference */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .chat-messages {
+    /* Smooth scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Android specific optimizations */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: .001dpcm) {
+  .chat-toggle {
+    /* Better Android button rendering */
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Hover states only for non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .message-timestamp {
+    cursor: help;
+    transition: color var(--transition-fast);
+    border-radius: var(--radius-sm);
+  }
+
+  .message-timestamp:hover {
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+  }
+  
+  .chat-toggle:hover {
+    transform: translateY(-2px);
+  }
+  
+  .theme-toggle:hover {
+    background: var(--color-surface-hover);
+  }
+  
+  .send-button:hover:not(:disabled) {
+    transform: translateY(-1px);
   }
 }
 
@@ -595,6 +919,11 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  
+  .chat-toggle:hover,
+  .send-button:hover {
+    transform: none !important;
   }
 }
 
@@ -621,5 +950,16 @@ body {
   
   [data-theme="dark"] {
     --color-border: #ffffff;
+  }
+}
+
+/* Large text mode support */
+@media (prefers-color-scheme: no-preference) and (min-resolution: 2dppx) {
+  .message-content {
+    font-size: calc(var(--font-size-sm) * 1.1);
+  }
+  
+  .chat-input {
+    font-size: calc(var(--font-size-base) * 1.1);
   }
 }
