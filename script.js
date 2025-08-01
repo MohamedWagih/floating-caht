@@ -54,19 +54,44 @@ const Utils = {
     if (diff < 60000) {
       // Less than 1 minute
       return "Just now";
-    } else if (diff < 3600000) {
-      // Less than 1 hour
+    } else if (diff < 1800000) {
+      // Less than 30 minutes
       const minutes = Math.floor(diff / 60000);
       return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
     } else if (diff < 86400000) {
-      // Less than 1 day
-      const hours = Math.floor(diff / 3600000);
-      return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+      // less than 1 day
+      const date = new Date(timestamp);
+      return date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     } else {
       // More than 1 day - show date
       const date = new Date(timestamp);
-      return date.toLocaleDateString();
+      return date.toLocaleDateString([], {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     }
+  },
+
+  /**
+   * Format exact timestamp for tooltip display
+   */
+  formatExactTime: (timestamp) => {
+    const date = new Date(timestamp);
+    return date.toLocaleString([], {
+      weekday: "short",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    });
   },
 
   /**
@@ -234,9 +259,9 @@ const MessageManager = {
       <div class="message-content">
         <p>${message.content}</p>
       </div>
-      <div class="message-timestamp">${Utils.formatTime(
+      <div class="message-timestamp" title="${Utils.formatExactTime(
         message.timestamp
-      )}</div>
+      )}">${Utils.formatTime(message.timestamp)}</div>
     `;
 
     this.messagesContainer.appendChild(messageElement);
@@ -269,6 +294,7 @@ const MessageManager = {
         const timestampElement = element.querySelector(".message-timestamp");
         if (timestampElement) {
           timestampElement.textContent = Utils.formatTime(message.timestamp);
+          timestampElement.title = Utils.formatExactTime(message.timestamp);
         }
       }
     });
