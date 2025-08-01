@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI-powered chat interface for Pidima documentation tools"
+    />
+    <title>Pidima Chat Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main content area (placeholder for integration) -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Pidima Documentation</h1>
+        <p>AI-powered documentation tools with integrated chat support</p>
+      </header>
+
+      <section class="content">
+        <h2>Welcome to Pidima</h2>
+        <p>
+          This is a demo page showing how our chat assistant integrates
+          seamlessly with your documentation experience.
+        </p>
+        <p>
+          Click the chat button in the bottom-right corner to start a
+          conversation with our AI assistant.
+        </p>
+      </section>
+    </main>
+
+    <!-- Chat Widget (Floating Popup) -->
+    <div class="chat-widget" id="chatWidget">
+      <!-- Chat Toggle Button -->
+      <button
+        class="chat-toggle"
+        id="chatToggle"
+        aria-label="Toggle chat window"
+      >
+        <svg
+          class="chat-icon"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20 2H4C2.9 2 2 2.9 2 4V18L6 14H20C21.1 14 22 13.1 22 12V4C22 2.9 21.1 2 20 2Z"
+            fill="currentColor"
+          />
+        </svg>
+        <svg
+          class="close-icon"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M18 6L6 18M6 6L18 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <!-- Chat Window -->
+      <div class="chat-window" id="chatWindow">
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div class="chat-header-info">
+            <h3>Pidima Assistant</h3>
+            <p class="chat-status">Online</p>
+          </div>
+          <div class="chat-header-actions">
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle dark/light theme"
+            >
+              <svg
+                class="sun-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+              <svg
+                class="moon-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+          <div
+            class="message bot-message"
+            data-timestamp="2024-01-15T10:00:00Z"
+          >
+            <div class="message-content">
+              <p>
+                Hello! I'm your Pidima AI assistant. How can I help you with
+                your documentation today?
+              </p>
+            </div>
+            <div class="message-timestamp">10:00 AM</div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="typing-text">Assistant is typing...</span>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-area">
+          <form class="chat-form" id="chatForm">
+            <div class="input-wrapper">
+              <textarea
+                class="chat-input"
+                id="chatInput"
+                placeholder="Type your message..."
+                rows="1"
+                aria-label="Chat message input"
+                maxlength="1000"
+              ></textarea>
+              <button
+                type="submit"
+                class="send-button"
+                id="sendButton"
+                aria-label="Send message"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="input-footer">
+              <small class="character-count">
+                <span id="charCount">0</span>/1000
+              </small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
